@@ -112,3 +112,10 @@ footer {
 }
 
 footer a { margin-right: 14px; }
+
+/* 맨 아래 사업자 정보 */
+.biz {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
