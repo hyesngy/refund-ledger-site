@@ -1,0 +1,114 @@
+/* 앱과 같은 규칙: 무채색 + blue 하나 */
+:root {
+  --bg: #ffffff;
+  --surface: #f2f2f7;
+  --text: #1c1c1e;
+  --muted: #6b6b70;
+  --line: #e2e2e7;
+  --accent: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --text: #f2f2f7;
+    --muted: #a1a1a8;
+    --line: #2c2c2e;
+    --accent: #5b8def;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+a { color: var(--accent); }
+
+h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 40px 0 8px;
+}
+
+p { margin: 8px 0; }
+
+ul { margin: 8px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+
+/* 맨 위 앱 소개 */
+.app {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.app img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  flex: none;
+}
+
+.app p { margin: 0; }
+
+.lead { font-size: 19px; }
+
+/* 묶음 상자 */
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+.card h2 { margin-top: 0; }
+
+.amount {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+nav.top {
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+footer a { margin-right: 14px; }
