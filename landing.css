@@ -78,17 +78,6 @@
   color: var(--muted);
 }
 
-/* 출시 전 안내. 출시하면 index.html 의 주석대로 .cta 링크로 바꾼다. */
-.soon {
-  display: inline-block;
-  margin-top: 28px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 15px;
-}
-
 .cta {
   display: inline-block;
   margin-top: 28px;
