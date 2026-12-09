@@ -86,28 +86,44 @@
   <h2>FAQ</h2>
 
   <div class="faq">
-    <details>
-      <summary>기기를 바꾸면 기록이 따라오나요?</summary>
-      <p>
-        기록은 기기 안에만 저장됩니다. 기기를 바꾸거나 앱을 지우기 전에
-        설정 → "백업 내보내기"로 파일을 만들어 두고, 새 기기에서 설정 → "백업 가져오기"로 되살려 주세요.
+    <div class="card faq-item">
+      <h3><button type="button" aria-expanded="false" aria-controls="faq-1">기기를 바꾸면 기록이 따라오나요?</button></h3>
+      <div class="faq-answer" id="faq-1">
+        <div>
+          <p>
+          기록은 기기 안에만 저장됩니다. 기기를 바꾸거나 앱을 지우기 전에
+          설정 → "백업 내보내기"로 파일을 만들어 두고, 새 기기에서 설정 → "백업 가져오기"로 되살려 주세요.
     </p>
-    </details>
-    <details>
-      <summary>Plus를 샀는데 광고가 보여요</summary>
-      <p>설정 → 광고 → "구매 복원"을 눌러 주세요. 앱을 다시 설치했거나 다른 기기에서 샀을 때 필요합니다.</p>
-    </details>
-    <details>
-      <summary>알림이 오지 않아요</summary>
-      <p>
-        알림은 오전 9시에 옵니다. 설정 → 알림에 "다음 알림"이 보이지 않으면 알림이 꺼져 있는 것입니다.
-        같은 화면의 "iPhone 설정에서 알림 켜기"를 눌러 허용해 주세요.
+        </div>
+      </div>
+    </div>
+    <div class="card faq-item">
+      <h3><button type="button" aria-expanded="false" aria-controls="faq-2">Plus를 샀는데 광고가 보여요</button></h3>
+      <div class="faq-answer" id="faq-2">
+        <div>
+          <p>설정 → 광고 → "구매 복원"을 눌러 주세요. 앱을 다시 설치했거나 다른 기기에서 샀을 때 필요합니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card faq-item">
+      <h3><button type="button" aria-expanded="false" aria-controls="faq-3">알림이 오지 않아요</button></h3>
+      <div class="faq-answer" id="faq-3">
+        <div>
+          <p>
+          알림은 오전 9시에 옵니다. 설정 → 알림에 "다음 알림"이 보이지 않으면 알림이 꺼져 있는 것입니다.
+          같은 화면의 "iPhone 설정에서 알림 켜기"를 눌러 허용해 주세요.
     </p>
-    </details>
-    <details>
-      <summary>반복 결제를 멈추고 싶어요</summary>
-      <p>"매월 반복" 같은 표시는 가장 최근 기록 한 건에만 붙어 있습니다. 그 기록을 수정해 반복을 "안 함"으로 바꾸면 멈춥니다.</p>
-    </details>
+        </div>
+      </div>
+    </div>
+    <div class="card faq-item">
+      <h3><button type="button" aria-expanded="false" aria-controls="faq-4">반복 결제를 멈추고 싶어요</button></h3>
+      <div class="faq-answer" id="faq-4">
+        <div>
+          <p>"매월 반복" 같은 표시는 가장 최근 기록 한 건에만 붙어 있습니다. 그 기록을 수정해 반복을 "안 함"으로 바꾸면 멈춥니다.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <footer>
@@ -116,5 +132,18 @@
     <p class="biz">Paxo · 대표 윤혜성 · 사업자등록번호 815-10-03204 · 통신판매업 신고 제2026-인천남동구-1641호</p>
   </footer>
 </main>
+<script>
+  // FAQ: 질문을 누르면 그 블록이 늘어나며 답이 보이고, 열려 있던 다른 블록은 닫힌다.
+  // 스크립트가 꺼져 있으면 답이 모두 펼쳐진 채로 보인다.
+  document.documentElement.classList.add("js");
+  var faqButtons = document.querySelectorAll(".faq-item button");
+  faqButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var opening = button.getAttribute("aria-expanded") !== "true";
+      faqButtons.forEach(function (other) { other.setAttribute("aria-expanded", "false"); });
+      if (opening) button.setAttribute("aria-expanded", "true");
+    });
+  });
+</script>
 </body>
 </html>

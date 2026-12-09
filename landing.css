@@ -212,30 +212,42 @@
 .feature p,
 .promise p { text-wrap: pretty; }
 
-/* FAQ. 질문을 누르면 아래에 답이 열린다. */
-.faq {
-  margin: 16px 0;
-  border-radius: 16px;
-  background: var(--surface);
-  overflow: hidden;
+/* FAQ. 질문 블록을 누르면 블록이 아래로 늘어나며 답이 보인다. 한 번에 하나만 열린다. */
+.faq-item {
+  padding: 0;
+  margin: 12px 0;
 }
 
-.faq details + details { border-top: 1px solid color-mix(in srgb, var(--muted) 22%, transparent); }
+.faq-item h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
 
-.faq summary {
+.faq-item button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 20px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
-  list-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.faq summary::-webkit-details-marker { display: none; }
+.faq-item button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
 
-.faq summary::after {
+.faq-item button::after {
   content: "";
   flex: none;
   width: 8px;
@@ -244,22 +256,41 @@
   border-right: 2px solid var(--muted);
   border-bottom: 2px solid var(--muted);
   transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.2s ease;
+  transition: transform 0.3s ease;
 }
 
-.faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.faq-item button[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
 
-.faq summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.faq details p {
+.faq-answer p {
   margin: 0;
   padding: 0 20px 18px;
   color: var(--muted);
 }
 
+/* 높이를 0fr → 1fr 로 바꿔 블록이 부드럽게 늘어나게 한다. */
+.js .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.js .faq-answer > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.js .faq-item button[aria-expanded="true"] { border-radius: 16px 16px 0 0; }
+
+.js .faq-item:has(button[aria-expanded="true"]) .faq-answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+html:not(.js) .faq-item button { cursor: default; }
+html:not(.js) .faq-item button::after { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .faq summary::after { transition: none; }
+  .faq-item button::after,
+  .js .faq-answer { transition: none; }
 }
